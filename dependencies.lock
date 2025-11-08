@@ -1,0 +1,63 @@
+dependencies:
+  espressif/ds18b20:
+    component_hash: 87a753636db56dbb42633b8fdd615c63c5e752ec9c9629e6386d8115f36efc30
+    dependencies:
+    - name: espressif/onewire_bus
+      registry_url: https://components.espressif.com
+      require: private
+      version: ^1.0.0
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    version: 0.1.2
+  espressif/onewire_bus:
+    component_hash: 11729fd9a5de80225177a61e9cd77de91683b8ec300e83710d5327b666dbe884
+    dependencies:
+    - name: idf
+      require: private
+      version: '>=5.0'
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    version: 1.0.4
+  idf:
+    source:
+      type: idf
+    version: 5.3.2
+  loraService:
+    component_hash: b9d13b7cd424494269a07e5c1db478d70d6789002a289a910732ab3dc75abedd
+    dependencies: []
+    source:
+      git: https://github.com/redarflap/loraService.git
+      path: .
+      type: git
+    version: cde52fd1b8cae78227308a1568d8bd3dc8378e3f
+  onewireService:
+    component_hash: 4fa1e44bcdb62b6c3657fab0b3807cff747957d20de30d167c485fd8891f62d5
+    dependencies:
+    - name: espressif/onewire_bus
+      version: ^1.0.1
+    - name: espressif/ds18b20
+      version: ^0.1.0
+    - name: idf
+      version: '>=4.1.0'
+    source:
+      git: https://github.com/redarflap/onewireService.git
+      path: .
+      type: git
+    version: 92f93573a994ad7e0e64dfda6e6f939e2326cbe2
+  uartService:
+    component_hash: 0267827fce31e03eacc682a2d5290db6e6ebdfc0ee579fe2cf189a9962e7d63e
+    dependencies: []
+    source:
+      git: https://github.com/redarflap/uartService.git
+      path: .
+      type: git
+    version: 720b550ebd89ae583c2290e7cd7c2b50046db5f9
+direct_dependencies:
+- loraService
+- onewireService
+- uartService
+manifest_hash: 139253eec17dfbf8ee2d777963b40d2cd3633b533062528aff49e57879bffef9
+target: esp32c6
+version: 2.0.0

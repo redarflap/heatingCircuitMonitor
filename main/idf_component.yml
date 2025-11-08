@@ -1,0 +1,8 @@
+dependencies:
+  loraService:
+    git: https://github.com/redarflap/loraService.git
+  uartService:
+    git: https://github.com/redarflap/uartService.git
+  onewireService:
+    git: https://github.com/redarflap/onewireService.git
+
