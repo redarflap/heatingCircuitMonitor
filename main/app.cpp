@@ -45,33 +45,17 @@ EderBuffer *EderBuffer::instance = nullptr;
 void App::init()
 {
   auto &svm = ServiceManager::getInstance();
+  mbus = svm.getMbus();
   // lora = svm.getLora();
   // uart = svm.getUart();
   // onewire = svm.getOneWire();
   // adc = svm.getAdc();
 
-  auto eder = EderBuffer::getInstance();
-  std::vector<uint8_t> rcvBuffer = {};
-
   // onewire->searchDevices();
 
-  // uart->setReceiveHandler([&](std::vector<uint8_t> data)
-  //                         {
-  //                           if (rcvBuffer.size() < 192)
-  //                           {
-  //                             rcvBuffer.insert(rcvBuffer.end(), data.begin(), data.end());
-  //                           }
+  // mbus->setReceiveHandler([&](std::vector<uint8_t> data) {
 
-  //                           if (rcvBuffer.size() == 192)
-  //                           {
-  //                             eder->updateFromBuffer(rcvBuffer);
-  //                             eder->print();
-  //                           }
-
-  //                           if (rcvBuffer.size() >= 192)
-  //                           {
-  //                             rcvBuffer.clear();
-  //                           } });
+  // });
 }
 
 void App::run()
@@ -97,8 +81,10 @@ void App::run()
     // }
 
     ESP_LOGD(TAGAPP, "App loop ...");
+    mbus->resetBus();
+    mbus->requestData();
 
-    vTaskDelay(pdMS_TO_TICKS(1000));
+    vTaskDelay(pdMS_TO_TICKS(10000));
   }
 }
 

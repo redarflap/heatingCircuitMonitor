@@ -1,0 +1,10 @@
+description: "ESP-IDF Simple MBUS Service"
+version: "1.0.0"
+url: "https://github.com/redarflap/mbusService"
+license: "MIT"
+
+
+dependencies:
+  uartService:
+    git: https://github.com/redarflap/uartService.git
+ 

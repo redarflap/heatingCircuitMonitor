@@ -3,6 +3,8 @@ dependencies:
     git: https://github.com/redarflap/loraService.git
   uartService:
     git: https://github.com/redarflap/uartService.git
+  # mbusService:
+  #   git: https://github.com/redarflap/mbusService.git
   onewireService:
     git: https://github.com/redarflap/onewireService.git
 

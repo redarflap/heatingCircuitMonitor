@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <memory>
 #include <esp_sleep.h>
-// #include "loraservice.h"
+#include "mbusService.h"
 // #include "uartservice.h"
 // #include "onewireservice.h"
 // #include "adcservice.h"
@@ -16,6 +16,7 @@ private:
   uint32_t getTimeMS();
   // void sendLora();
 
+  std::shared_ptr<MbusService> mbus;
   // std::shared_ptr<UartService> uart;
   // std::shared_ptr<LoraService> lora;
   // std::shared_ptr<OneWireService> onewire;

@@ -4,7 +4,7 @@
 #include "uartService.h"
 #include "loraService.h"
 #include "onewireService.h"
-// #include "adcservice.h"
+#include "mbusService.h"
 
 static constexpr const char *TAGSVM = "SVM";
 
@@ -19,15 +19,19 @@ public:
         .gpioTx = GPIO_NUM_16,
         .gpioRx = GPIO_NUM_17,
         .uartConfig = uart_config_t{
-            .baud_rate = 38400,
+            .baud_rate = 2400,
             .data_bits = UART_DATA_8_BITS,
-            .parity = UART_PARITY_DISABLE,
+            .parity = UART_PARITY_EVEN,
             .stop_bits = UART_STOP_BITS_1,
             .flow_ctrl = UART_HW_FLOWCTRL_DISABLE,
             .rx_flow_ctrl_thresh = 0,
         }}
 
     );
+
+    mbus = std::make_shared<MbusService>(
+        MbusServiceConfig{},
+        uart);
 
     lora = std::make_shared<LoraService>(
         LoraServiceConfig{
@@ -44,29 +48,20 @@ public:
             .spreadingFactor = 7,
         });
 
-    std::vector<gpio_num_t> onewireGpio = {GPIO_NUM_8, GPIO_NUM_10, GPIO_NUM_11};
+    std::vector<gpio_num_t> onewireGpio = {GPIO_NUM_8, GPIO_NUM_10 /*, GPIO_NUM_11*/};
     onewire = std::make_shared<OneWireService>(onewireGpio);
-
-    // std::vector<AdcChannelConfig> channels = {
-    //     AdcChannelConfig{
-    //         .id = ADC_CHANNEL_1,
-    //         .attenuation = ADC_ATTEN_DB_12,
-    //         .fallbackVref = 1100,
-    //     },
-    // };
-    // adc = std::make_shared<AdcService>(ADC_UNIT_1, ADC_BITWIDTH_12, channels);
   }
 
   void initServices(esp_sleep_wakeup_cause_t wakeupCause)
   {
     if (uart.get())
       uart->init();
+    if (mbus.get())
+      mbus->init();
     if (lora.get())
       lora->init();
     if (onewire.get())
       onewire->init();
-    // if (adc.get())
-    //   adc->init();
   }
 
   static ServiceManager &getInstance()
@@ -76,9 +71,9 @@ public:
   }
 
   std::shared_ptr<UartService> getUart() { return uart; }
+  std::shared_ptr<MbusService> getMbus() { return mbus; }
   std::shared_ptr<LoraService> getLora() { return lora; }
   std::shared_ptr<OneWireService> getOneWire() { return onewire; }
-  // std::shared_ptr<AdcService> getAdc() { return adc; }
 
 private:
   ServiceManager() = default; // Private constructor
@@ -88,7 +83,7 @@ private:
   ServiceManager &operator=(const ServiceManager &) = delete;
 
   std::shared_ptr<UartService> uart;
+  std::shared_ptr<MbusService> mbus;
   std::shared_ptr<LoraService> lora;
   std::shared_ptr<OneWireService> onewire;
-  // std::shared_ptr<AdcService> adc;
 };

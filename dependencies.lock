@@ -47,17 +47,17 @@ dependencies:
       type: git
     version: 92f93573a994ad7e0e64dfda6e6f939e2326cbe2
   uartService:
-    component_hash: 0267827fce31e03eacc682a2d5290db6e6ebdfc0ee579fe2cf189a9962e7d63e
+    component_hash: b6708a0a525467c636903fa9de7439bb0be70967d43382d1f7b18738494d1577
     dependencies: []
     source:
       git: https://github.com/redarflap/uartService.git
       path: .
       type: git
-    version: 720b550ebd89ae583c2290e7cd7c2b50046db5f9
+    version: 6822789e990b026d9ea10da55d3e63bd826e2c64
 direct_dependencies:
 - loraService
 - onewireService
 - uartService
-manifest_hash: 139253eec17dfbf8ee2d777963b40d2cd3633b533062528aff49e57879bffef9
+manifest_hash: 8aaa4c995a245e8db832ae5cf38e516ee93acad152416e57d4a51fcea52e8f7a
 target: esp32c6
 version: 2.0.0
